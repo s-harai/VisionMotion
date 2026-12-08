@@ -1,0 +1,23 @@
+/* アプリ全体の配色と基本フォント */
+:root{font-family:Segoe UI,"Yu Gothic UI",sans-serif;color:#e9edf5;background:#10141c}*{box-sizing:border-box}body{margin:0}
+
+/* ヘッダーと接続状態 */
+header{height:76px;padding:12px 24px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #293241;background:#151b26}h1{font-size:22px;margin:0;letter-spacing:.04em}header p{font-size:12px;color:#93a0b4;margin:3px 0}.pill{border:1px solid #3b475a;border-radius:20px;padding:7px 12px;font-size:12px;color:#9eabc0}
+
+/* メイン画面の2カラムレイアウト */
+main{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(340px,.8fr);gap:18px;padding:18px;max-width:1500px;margin:auto}
+
+/* 3Dビューアーと操作パネルの共通カード表示 */
+.viewer,.control{background:#181f2b;border:1px solid #293447;border-radius:12px;overflow:hidden}.viewer-head{height:54px;padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #293447}.viewer-head strong{font-size:12px;letter-spacing:.12em;color:#9eabc0}.file-button,button{border:1px solid #465875;background:#263b59;color:#f2f6ff;border-radius:7px;padding:9px 13px;font-size:13px;cursor:pointer}.file-button input{display:none}button:hover,.file-button:hover{filter:brightness(1.2)}button.muted{background:#252d3a;border-color:#394456}
+
+/* 3Dアバターの表示領域 */
+#avatar{height:min(70vh,680px);min-height:400px;position:relative;background:radial-gradient(ellipse at 50% 45%,#27364b,#111722 72%)}#avatar canvas{width:100%;height:100%;display:block}#empty{position:absolute;inset:0;display:grid;place-items:center;color:#8290a5;font-size:14px;pointer-events:none}.avatar-foot{display:flex;justify-content:space-between;padding:10px 15px;color:#9ba8ba;font-size:12px;border-top:1px solid #293447}.control{padding:18px}h2{font-size:15px;margin:2px 0 12px}h2:not(:first-child){margin-top:23px}.buttons{display:flex;gap:8px;flex-wrap:wrap}.buttons button{flex:1}.buttons select{flex:1;min-width:0;background:#202a39;border:1px solid #3b475a;border-radius:7px;padding:9px;color:#e9edf5}.status-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}.status-grid div{background:#202938;border-radius:8px;padding:10px}.status-grid small{display:block;color:#8d9bb0;font-size:11px;margin-bottom:5px}.status-grid b{font-size:13px;font-weight:600}
+
+/* Webカメラの入力プレビュー */
+.preview-wrap{position:relative;margin-top:12px;background:#0b1018;border-radius:8px;overflow:hidden;height:125px}.preview-wrap img{width:100%;height:100%;object-fit:contain}.preview-wrap span{position:absolute;left:8px;top:7px;font-size:10px;color:#fff;background:#0008;padding:3px 6px;border-radius:4px}.hint{font-size:12px;color:#9ba8ba;line-height:1.6;min-height:20px}
+
+/* 画面下部の補足情報 */
+footer{text-align:center;color:#69778c;font-size:11px;padding:10px 0 18px}@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}#avatar{height:55vh;min-height:330px}.control{padding:14px}}
+
+/* 3D表示欄の右上に重ねる拡大・縮小・全身表示ボタン */
+.avatar-tools{position:absolute;right:12px;top:12px;z-index:5;display:flex;gap:6px;align-items:center}.avatar-tools button{min-width:36px;padding:8px 10px;background:#202b3dcc;border-color:#64748b;font-size:14px}.avatar-tools #viewReset{font-size:11px}

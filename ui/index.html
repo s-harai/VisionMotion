@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Vision Motion</title><link rel="stylesheet" href="/static/style.css"></head>
+<body><!-- アプリ名とPythonサーバーへの接続状態を表示します。 -->
+<header><div><h1>Vision Motion</h1><p>リアルタイム・モーションキャプチャ</p></div><span id="connection" class="pill">接続待機</span></header>
+<!-- 左側に3Dアバター、右側にカメラ・認識・記録・再生の操作欄を配置します。 -->
+<main><section class="viewer"><div class="viewer-head"><strong>3D AVATAR</strong><label class="file-button">VRMを読み込む<input id="vrmFile" type="file" accept=".vrm"></label></div><!-- Three.jsの描画Canvasと、VRM表示を操作するボタンを配置します。 -->
+<div id="avatar"><div id="empty">VRMモデルを読み込んでください</div><div class="avatar-tools"><button id="zoomIn" type="button" title="拡大">＋</button><button id="zoomOut" type="button" title="縮小">－</button><button id="viewReset" type="button" title="全身表示に戻す">全身表示</button></div></div><div class="avatar-foot"><span id="vrmStatus">VRM未読み込み</span><span id="fps">-- FPS</span></div></section>
+<section class="control"><h2>入力・認識</h2><div class="buttons"><button id="camera">Webカメラ開始</button><button class="muted" id="stop">カメラ停止</button></div><div class="status-grid"><div><small>入力状態</small><b id="inputStatus">待機中</b></div><div><small>人体認識</small><b id="poseStatus">未検出</b></div><div><small>顔認識</small><b id="faceStatus">未検出</b></div><div><small>手・指認識</small><b id="handStatus">未検出</b></div></div><div class="preview-wrap"><img id="preview" alt="入力映像プレビュー"><span>カメラ映像（停止すると消えます）</span></div>
+<h2>モーション記録</h2><div class="buttons"><button id="record">● 記録開始</button><button id="recordStop" class="muted">記録停止・保存</button></div><p id="recordStatus" class="hint">保存先：recordings 内に日時別フォルダーを作成（motion.json + motion.bvh）</p>
+<h2>モーション再生</h2><div class="buttons"><select id="recordings"><option value="">保存データを選択</option></select><button id="reload">更新</button></div><div class="buttons"><button id="play">再生</button><button id="playStop" class="muted">再生停止</button></div><p id="message" role="status" class="hint">起動しました。VRMを読み込み、入力を開始してください。</p></section></main>
+<footer>ローカル処理 / MediaPipe + Three.js / VRM 1.0</footer><!-- CDNからThree.jsとVRM関連モジュールを読み込むための対応表です。 -->
+<script type="importmap">
+{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/","@pixiv/three-vrm":"https://cdn.jsdelivr.net/npm/@pixiv/three-vrm@3.5.4/lib/three-vrm.module.js"}}
+</script>
+<!-- 3D表示、モーション反映、画面操作を担当するJavaScriptを起動します。 -->
+<script type="module" src="/static/app.js"></script></body></html>
